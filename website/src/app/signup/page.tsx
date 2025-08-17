@@ -10,8 +10,6 @@ const Signup = () => {
   const [name, setName] = useState('');
   const [emailPhone, setEmailPhone] = useState('');
   const [password, setPassword] = useState('');
-
-  // Individual error states for each field
   const [nameError, setNameError] = useState('');
   const [emailPhoneError, setEmailPhoneError] = useState('');
   const [passwordError, setPasswordError] = useState('');
@@ -53,8 +51,8 @@ const Signup = () => {
           <Image
             src="/images/Side Image.png"
             alt="Phone and cart"
-            width={920}
-            height={900}
+            width={800}
+            height={800}
             className="object-cover object-left pt-17"
             priority
           />

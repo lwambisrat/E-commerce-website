@@ -1,25 +1,28 @@
 import Introduction from './Components/Introduction';
 import NewArrival from './Components/NewArrival';
-import TodaySection from './Components/TodaySection';
-import ProductCarousel from './Components/TodaySection';
 import EnhanceProduct from './Components/EnhanceProduct';
-// import ExploreProducts from './Components/Explore';
+import Category from './Components/Category';
+import SellProducts from './Components/SellProducts';
+import Explore from './Components/Explore';
+import FlashSales from './Components/FlashSales';
+
 
 export default function HomePage() {
   return (
-    <>
+   <div>
       <Introduction />
-      <TodaySection />
-    
+      <FlashSales/>
+      <Category/>
+      <SellProducts/>
       <EnhanceProduct />
-      <ProductCarousel/>
+      <Explore/>
       <NewArrival />
      
+     
 
-      {/* <ExploreProducts/> */}
+    </div>
       
      
-    </>
   );
 
 }

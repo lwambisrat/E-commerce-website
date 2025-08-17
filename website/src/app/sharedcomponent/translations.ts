@@ -34,7 +34,7 @@ export const translations = {
       downloadApp: 'Download App',
       savePercent: 'Save 3% on all our products',
       copyright: '© Copyright Exclusive 2024. All right reserved',
-      alreadyHaveAccount: 'Already have an account?', // Added this line
+      alreadyHaveAccount: 'Already have an account?', 
       signIn: 'Log In',
       login:'Log in to Exclusive',
       loginButton:'Log In',
@@ -75,7 +75,7 @@ export const translations = {
       downloadApp: 'Pakua App',
       savePercent: 'Hifadhi 3% kwenye bidhaa zetu zote',
       copyright: '© Hakimiliki Exclusive 2024. Haki zote zimehifadhiwa',
-      alreadyHaveAccount: 'Tayari una akaunti?', // Added this line
+      alreadyHaveAccount: 'Tayari una akaunti?', 
       signIn: 'Ingia',
       login:'Ingia kwenye Exclusive',
       loginButton:'Ingia',

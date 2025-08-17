@@ -9,7 +9,7 @@ const Header = () => {
 
   return (
     <>
-      <div className="bg-black text-white  p-2 flex justify-between items-center">
+      <div className="bg-black text-white p-2 flex justify-between items-center">
         <div className="pl-148">Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!</div> 
         <Link href="/shop" className="text-white mr-80 decoration-[#00000] underline text-lg">
           Shop Now

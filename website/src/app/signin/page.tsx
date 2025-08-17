@@ -1,5 +1,4 @@
 "use client";
-
 import { useLanguage } from '.././sharedcomponent/LanguageContext';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -13,7 +12,6 @@ const SignIn = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted', { name, emailPhone, password }); // Debug log
     if (name.trim() && emailPhone.trim()) {
       window.location.href = '/signin';
     } else {
@@ -28,16 +26,16 @@ const SignIn = () => {
           <Image
             src="/images/Side Image.png"
             alt="Phone and cart"
-            width={920}
-            height={800}
-            className="object-cover object-left mt-45 "
+            width={820}
+            height={700}
+            className="object-cover object-left mt-30 mr-28"
             priority
           />
         </div>
       </div>
       <div className="absolute left-1/2 top-0 bottom-0 w-0.5" />
       <div className="flex-1 mb-39 flex items-center justify-center bg-white">
-        <div className="w-100 mt-100">
+        <div className="w-100 mt-90">
           <h1 className="text-5xl mb-12">{t('login')}</h1>
           <p className="mb-12">{t('enterDetails')}</p>
           <form onSubmit={handleSubmit} className="space-y-6">

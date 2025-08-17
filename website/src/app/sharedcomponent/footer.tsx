@@ -8,7 +8,7 @@ const poppins = Poppins({
 });
 const Footer = () => {
     return (
-        <footer className={`${poppins.className} bg-black text-white py-15 w-100vw m1-auto mt-55`}>
+        <footer className={`${poppins.className} bg-black text-white py-15 w-100vw m1-auto  mt-28`}>
             <div className="ml-30 w-70vw grid grid-cols-1 md:grid-cols-5 gap-3">
                 <div className="space-y-3 border-gray-700 pr-4">
                     <h3 className="font-bold text-lg">Exclusive</h3>

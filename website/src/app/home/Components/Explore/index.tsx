@@ -1,141 +1,228 @@
-import { FiHeart } from "react-icons/fi";
-import { IoEyeOutline } from "react-icons/io5";
-import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import Button from '../../../sharedcomponent/Button'; 
+'use client'
+import React, { useState } from 'react';
+import Image from 'next/image';
 
-function ProductStars({ rating }: { rating: number }) {
-  const fullStars = Math.floor(rating);
-  const hasHalf = rating % 1 >= 0.5;
-  const emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
+const products = [
+  {
+    id: 1,
+    title: 'Breed Dry Dog Food',
+    price: 100,
+    rating: 4,
+    reviews: 35,
+    imgSrc: '/images/dogfood.png',
+    newTag: false,
+    colors: ['#dc2626', '#fde68a'],
+  },
+  {
+    id: 2,
+    title: 'CANON EOS DSLR Camera',
+    price: 360,
+    rating: 4,
+    reviews: 95,
+    imgSrc: '/images/camera.png',
+    newTag: false,
+    colors: ['#1f2937'],
+  },
+  {
+    id: 3,
+    title: 'ASUS FHD Gaming Laptop',
+    price: 700,
+    rating: 5,
+    reviews: 325,
+    imgSrc: '/images/laptop.png',
+    newTag: false,
+    colors: ['#1f2937'],
+  },
+  {
+    id: 4,
+    title: 'Curology Product Set',
+    price: 500,
+    rating: 4,
+    reviews: 145,
+    imgSrc: '/images/lotion.png',
+    newTag: false,
+    colors: ['#4c1d95'],
+  },
+  {
+    id: 5,
+    title: 'Kids Electric Car',
+    price: 960,
+    rating: 4,
+    reviews: 65,
+    imgSrc: '/images/car.png',
+    newTag: true,
+    colors: ['#dc2626', '#f87171'],
+  },
+  {
+    id: 6,
+    title: 'Jr. Zoom Soccer Cleats',
+    price: 1160,
+    rating: 4,
+    reviews: 35,
+    imgSrc: '/images/shoe.png',
+    newTag: false,
+    colors: ['#fde68a', '#1f2937'],
+  },
+  {
+    id: 7,
+    title: 'GP11 Shooter USB Gamepad',
+    price: 660,
+    rating: 4,
+    reviews: 55,
+    imgSrc: '/images/gametool.png',
+    newTag: true,
+    colors: ['#000000', '#dc2626'],
+  },
+  {
+    id: 8,
+    title: 'Quilted Satin Jacket',
+    price: 660,
+    rating: 4,
+    reviews: 55,
+    imgSrc: '/images/sweater.png',
+    newTag: false,
+    colors: ['#064e3b', '#dc2626'],
+  },
+];
 
-  return (
-    <span className="flex items-center">
-      {[...Array(fullStars)].map((_, i) => (
-        <FaStar key={"f" + i} className="text-yellow-400 mr-0.5" />
-      ))}
-      {hasHalf && <FaStarHalfAlt className="text-yellow-400 mr-0.5" />}
-      {[...Array(emptyStars)].map((_, i) => (
-        <FaRegStar key={"e" + i} className="text-yellow-400 mr-0.5" />
-      ))}
-    </span>
-  );
-}
-
-type ExploreProductsProps = {
-  products: any[];
-  page: number;
-  setPage: (page: number) => void;
-  itemsPerPage?: number;
-  maxPage: number;
+type StarRatingProps = {
+  rating: number;
 };
 
-export default function ExploreProducts({
-  products,
-  page,
-  setPage,
-  itemsPerPage = 10,
-  maxPage,
-}: ExploreProductsProps) {
-  const visibleProducts = (products ?? []).slice(page * itemsPerPage, (page + 1) * itemsPerPage);
+function StarRating({ rating }: StarRatingProps) {
+  const stars = [];
+  for (let i = 1; i <= 5; i++) {
+    stars.push(
+      <svg
+        key={i}
+        className={`w-4 h-4 inline-block ${i <= rating ? 'text-yellow-400' : 'text-gray-300'}`}
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.183c.969 0 1.371 1.24.588 1.81l-3.388 2.46a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.388-2.46a1 1 0 00-1.175 0l-3.388 2.46c-.784.57-1.838-.197-1.54-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.04 9.384c-.783-.57-.38-1.81.588-1.81h4.183a1 1 0 00.95-.69l1.287-3.957z" />
+      </svg>
+    );
+  }
+  return <>{stars}</>;
+}
+
+export default function ProductGrid() {
+  const [likedProducts, setLikedProducts] = useState<{ [key: number]: boolean }>({});
+
+  const toggleLike = (id: number) => {
+    setLikedProducts(prev => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   return (
-    <section className="w-full py-1 bg-white">
-      <div className="w-full mx-auto">
-        <div className="flex justify-between items-end mb-7">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-5 h-10 rounded ml-0 bg-[#DB4444]"></span>
-              <span className="font-semibold text-lg ml-2 text-[#DB4444]">Our Products</span>
-            </div>
-            <h2 className="font-inter font-semibold text-[32px] text-black">
-              Explore Our Products
-            </h2>
-          </div>
-          <div className="flex gap-2 items-center">
-            <button
-              className={`rounded-full bg-white shadow text-black w-9 h-9 flex items-center justify-center border border-gray-200 ${
-                page === 0 ? "opacity-50 cursor-not-allowed" : ""
-              }`}
-              onClick={() => setPage(Math.max(page - 1, 0))}
-              aria-label="Scroll Left"
-              disabled={page === 0}
-            >
-              <FiChevronLeft size={22} />
-            </button>
-            <button
-              className={`rounded-full bg-white shadow text-black w-9 h-9 flex items-center justify-center border border-gray-200 ${
-                page >= maxPage ? "opacity-50 cursor-not-allowed" : ""
-              }`}
-              onClick={() => setPage(Math.min(page + 1, maxPage))}
-              aria-label="Scroll Right"
-              disabled={page >= maxPage}
-            >
-              <FiChevronRight size={22} />
-            </button>
-          </div>
-        </div>
+    <section className="max-w-7xl mx-auto  p-4">
+      <div className="mb-7  space-y-1 -ml-35 text-left">
+  <div className="flex  gap-2">
+    <div className="bg-red-600 w-3.5 h-8 rounded-sm"></div>
+    <p className="text-red-600 font-semibold text-lg mb-0">Our Products</p>
+  </div>
+  <h2 className="text-3xl font-semibold">Explore Our Products</h2>
+</div>
 
-        <div className="grid gap-8 grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
-          {visibleProducts.map((product) => (
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {products.map(product => {
+          const isLiked = likedProducts[product.id] ?? false;
+
+          return (
             <div
               key={product.id}
-              className="w-[220px] relative bg-[#FAFAFA] rounded-lg shadow-sm min-h-[322px] flex flex-col items-center border border-gray-100"
+              className="relative border border-gray-200 rounded-md p-3 hover:shadow-lg transition-shadow"
             >
-              {product.isNew && (
-                <span className="absolute top-4 left-4 bg-[#00FF80] text-white text-xs px-2 py-1 rounded">
+              {product.newTag && (
+                <span className="absolute top-2 left-2 bg-green-400 text-white text-xs px-2 py-1 rounded">
                   NEW
                 </span>
               )}
-              <div className="absolute top-4 right-4 flex flex-col gap-2">
-                <button className="bg-white rounded-full border border-gray-200 w-8 h-8 flex items-center justify-center">
-                  <FiHeart size={18} className="text-black" />
+
+              <div className="flex justify-end space-x-1 mb-2">
+                <button
+                  onClick={() => toggleLike(product.id)}
+                  className="focus:outline-none"
+                  aria-label="Like product"
+                  type="button"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={`h-5 w-5 ${isLiked ? 'text-red-500' : 'text-gray-400'} hover:text-red-500 transition-colors`}
+                    fill={isLiked ? 'currentColor' : 'none'}
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4.318 6.318a4.5 4.5 0 010 6.364L12 20.364l7.682-7.682a4.5 4.5 0 10-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    />
+                  </svg>
                 </button>
-                <button className="bg-white rounded-full border border-gray-200 w-8 h-8 flex items-center justify-center">
-                  <IoEyeOutline className="text-black" size={18} />
+                <button
+                  className="focus:outline-none"
+                  aria-label="View product"
+                  type="button"
+                  onClick={() => alert(`Viewing: ${product.title}`)}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5 text-gray-400 hover:text-gray-700 transition-colors"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
                 </button>
               </div>
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-[140px] h-[120px] object-contain mt-14"
-              />
-              {product.isCart && (
-                <button className="mt-4 w-full bg-black text-white rounded text-base font-medium py-2">
+
+              <div className="relative w-full h-48 mb-3">
+                <Image src={product.imgSrc} alt={product.title} layout="fill" objectFit="contain" priority={false} />
+              </div>
+
+              {product.title === 'CANON EOS DSLR Camera' && (
+                <button
+                  type="button"
+                  className="w-full bg-black text-white py-2 rounded mb-3 hover:bg-gray-800 transition-colors"
+                  onClick={() => alert(`Added ${product.title} to cart`)}
+                >
                   Add To Cart
                 </button>
               )}
-              <div className="mt-auto w-full text-left px-4 pb-3">
-                <div className="font-medium text-base mt-4 text-black">{product.name}</div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[#DB4444] font-semibold">${product.price}</span>
-                  {product.oldPrice && (
-                    <span className="text-gray-400 line-through text-sm">${product.oldPrice}</span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1 text-sm">
-                  <ProductStars rating={product.rating} />
-                  <span className="text-gray-500 ml-1">({product.reviews})</span>
-                </div>
-                {product.colors && (
-                  <div className="flex gap-2 mt-2">
-                    {product.colors.map((color: string, idx: number) => (
-                      <span
-                        key={color + idx}
-                        style={{ background: color }}
-                        className="w-4 h-4 rounded-full border border-gray-200 inline-block"
-                      ></span>
-                    ))}
-                  </div>
-                )}
+
+              <div className="text-xs text-gray-600 mb-1 font-semibold">{product.title}</div>
+
+              <div className="flex items-center text-red-600 font-bold text-sm space-x-1">
+                <span>${product.price}</span>
+                <StarRating rating={product.rating} />
+                <span className="text-gray-400 font-normal mx-1">({product.reviews})</span>
+              </div>
+
+              <div className="flex space-x-1 mt-2">
+                {product.colors.map((color, i) => (
+                  <span key={i} style={{ backgroundColor: color }} className="w-4 h-4 rounded-full border border-gray-300" />
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
-        <div className="text-center">
-          <Button onClick={() => {}}>View All Products</Button>
-        </div>
+      <div className="mt-6 flex justify-center">
+        <button
+          type="button"
+          className="w-40 p-4 bg-red-600 text-white rounded hover:bg-red-700 transition-colors duration-200"
+          onClick={() => alert('View all products clicked')}
+        >
+          View all products
+        </button>
       </div>
     </section>
   );

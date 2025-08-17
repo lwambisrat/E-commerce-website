@@ -48,10 +48,12 @@ export default function Home() {
     
           <section
             className="
-   w-full
-   my-12
+   w-[1480]
+   my-40
+   ml-37
    flex flex-col
    md:flex-row
+   rounded-lg
    items-center
    justify-between
    gap-y-8
@@ -66,7 +68,7 @@ export default function Home() {
              overflow: "hidden",
            }}
          >
-               <div className="flex flex-col justify-center items-center md:items-start flex-1 w-full md:w-1/2 px-2 md:px-0">
+               <div className="flex flex-col justify-center items-center md:items-start">
               <span className="text-green-500 text-base sm:text-lg font-semibold mb-4">Categories</span>
    <h2 className="text-white font-bold text-3xl sm:text-4xl md:text-5xl xl:text-6xl mb-8 leading-tight text-center md:text-left">
      Enhance Your<br />Music Experience

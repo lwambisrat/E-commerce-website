@@ -4,17 +4,17 @@ import Link from "next/link";
 import { FaShippingFast, FaHeadset, FaUndo } from "react-icons/fa";
 export default function HomePage() {
   return (
-    <main className="px-10 py-12">
-      <section className="mb-10">
+    <main className="px-10 pt-12">
+      <section className="mb-15">
         
-      <div className="flex items-center gap-2 mb-2">
-  <div className="w-6 h-10 rounded-sm bg-red-600 ml-45 "></div>
+      <div className="flex items-center gap-2 ">
+  <div className="w-4 h-8 rounded-sm bg-red-600 ml-28 "></div>
   <span className="text-red-600 font-bold text-sm pb-2">Featured</span>
 </div>
-        <h1 className="text-3xl font-semibold mt-12 mb-16 ml-45">New Arrival</h1>
+        <h1 className="text-3xl font-semibold mt-12 mb-16 ml-28">New Arrival</h1>
         <div className="flex gap-6">
           <div className="flex-2">
-            <div className="relative rounded-lg overflow-hidden bg-black h-[620px] w-[700px] ml-45">
+            <div className="relative rounded-lg overflow-hidden bg-black h-[620px] w-[750px] ml-28">
               <img
                 src="/images/speaker.png"
                 alt="PlayStation 5"
@@ -37,7 +37,7 @@ export default function HomePage() {
           
           <div className="flex-3 flex flex-col gap-4 ">
             <div>
-              <div className="relative rounded-lg overflow-hidden  bg-black w-[670px] ">
+              <div className="relative rounded-lg overflow-hidden  bg-black w-[700px] ">
                 <img
                   src="/images/women.png"
                   alt="Women's Collections"
@@ -59,7 +59,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex gap-4">
-              <div className="relative rounded-lg overflow-hidden  bg-black h-[320px] w-[330]">
+              <div className="relative rounded-lg overflow-hidden  bg-black h-[320px] w-[340]">
                 <img
                   src="/images/smallspeaker.png"
                   alt="Speakers"
@@ -75,7 +75,7 @@ export default function HomePage() {
                   </Link>
                 </div>
               </div>
-              <div className="relative rounded-lg bg-black overflow-hidden h-[320px] w-[330]">
+              <div className="relative rounded-lg bg-black overflow-hidden h-[320px] w-[340]">
                 <img
                   src="/images/perfume.png"
                   alt="Perfume"
@@ -93,7 +93,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="flex justify-center gap-65 py-10">
+      <section className="flex justify-center gap-65 py-5 mb-25">
         <div className="text-center max-w-xs">
           <FaShippingFast size={56} className="mx-auto mb-2 text-white bg-black rounded-full p-3" />
           <p className="font-bold uppercase text-lg">Free and Fast Delivery</p>
